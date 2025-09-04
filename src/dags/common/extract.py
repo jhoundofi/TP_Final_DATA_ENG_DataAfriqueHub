@@ -8,16 +8,22 @@ from googleapiclient.http import MediaIoBaseDownload
 
 import pandas as pd
 import sqlite3
+import io
 
 
-SCOPES = ['https://www.googleapis.com/auth/drive']
-SERVICE_ACCOUNT_FILE = "massive-glyph-323908-5809907c52ef.json"
+SCOPES = ['https://www.googleapis.com/auth/drive.readonly']
+SERVICE_ACCOUNT_FILE = "retaildatapipeline-471106-93b1caba3edf.json"
 DATA_DIR = "data"
 RAW_DATA_DIR = os.path.join(DATA_DIR, "raw_data")
 
 def connect_to_drive():
     if not os.path.exists(SERVICE_ACCOUNT_FILE):
         raise FileExistsError("Credentials file not exists")
+    
+    with open(SERVICE_ACCOUNT_FILE, 'r') as f:
+        cred_content = f.read()
+        print(f"Credentials file length: {len(cred_content)}")
+    
     creds = service_account.Credentials.from_service_account_file(
         SERVICE_ACCOUNT_FILE, scopes=SCOPES)
     service = build('drive', 'v3', credentials=creds)
@@ -89,7 +95,7 @@ def extract_products(date: datetime, service = connect_to_drive()):
     if final_data.shape[0]>0:
         final_data.to_csv(local_path, index=False)
 
-def extract_orders(date: datetime, db_path: str = "ecommerce_orders_may2024.db", table_name: str="ecommerce_orders"):
+def extract_orders(date: datetime, db_path: str = "../../../ecommerce_orders_may2024.db", table_name: str="ecommerce_orders"):
     conn = sqlite3.connect(db_path)
     try:
         date_str = date.strftime("%Y-%m-%d")
@@ -106,4 +112,6 @@ def extract_orders(date: datetime, db_path: str = "ecommerce_orders_may2024.db",
 
 if __name__=="__main__":
     
-    extract_orders(datetime.strptime("2024-05-03", "%Y-%m-%d"))
+    extract_orders(datetime.strptime("2024-05-10", "%Y-%m-%d"))
+    extract_products(datetime.strptime("2024-05-10", "%Y-%m-%d"))
+    extract_clients(datetime.strptime("2024-05-10", "%Y-%m-%d"))
