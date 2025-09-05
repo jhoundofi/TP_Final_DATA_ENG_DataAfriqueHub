@@ -189,53 +189,53 @@ def save_daily_metrics(metrics: Dict[str, Any], execution_date: datetime) -> Non
     except Exception as e:
         logger.error(f"Erreur lors de la sauvegarde des métriques: {str(e)}")
         raise
-
-def generate_daily_customer_report(execution_date: datetime) -> str:
-    """
-    Génère un rapport quotidien des clients au format HTML
-    
-    Args:
-        execution_date (datetime): Date du rapport
-        
-    Returns:
-        str: Chemin vers le fichier de rapport généré
-    """
-    try:
-        # Charger les métriques du jour
-        date_str = execution_date.strftime("%Y-%m-%d")
-        metrics = process_daily_customer_metrics(execution_date)
-        
-        # Générer le rapport HTML
-        report_html = f"""
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <title>Rapport Clients - {date_str}</title>
-            <style>
-                body {{ font-family: Arial, sans-serif; margin: 20px; }}
-                h1 {{ color: #333; }}
-                .metrics {{ background-color: #f5f5f5; padding: 15px; border-radius: 5px; }}
-                .metric-item {{ margin: 10px 0; }}
-                .value {{ font-weight: bold; color: #0066cc; }}
-            </style>
-        </head>
-        <body>
-            <h1>Rapport Quotidien des Clients</h1>
-            <p>Date: {date_str}</p>
-            
-            <div class="metrics">
-                <div class="metric-item">Clients uniques: <span class="value">{metrics.get('clients_uniques', 0)}</span></div>
-                <div class="metric-item">Total commandes: <span class="value">{metrics.get('total_commandes', 0)}</span></div>
-                <div class="metric-item">Quantité totale: <span class="value">{metrics.get('quantite_totale', 0)}</span></div>
-                <div class="metric-item">Chiffre d'affaires: <span class="value">{metrics.get('chiffre_affaires', 0):.2f} €</span></div>
-                <div class="metric-item">Panier moyen: <span class="value">{metrics.get('panier_moyen', 0):.2f} €</span></div>
-                <div class="metric-item">Nouveaux clients: <span class="value">{metrics.get('nouveaux_clients', 0)}</span></div>
-                <div class="metric-item">Clients fidèles: <span class="value">{metrics.get('clients_fideles', 0)}</span></div>
-                <div class="metric-item">Taux de rétention: <span class="value">{metrics.get('taux_retention_jour', 0) * 100:.2f}%</span></div>
-            </div>
-        </body>
-        </html>
+#Pas obligatoire
+    def generate_daily_customer_report(execution_date: datetime) -> str:
         """
+        Génère un rapport quotidien des clients au format HTML
+        
+        Args:
+            execution_date (datetime): Date du rapport
+            
+        Returns:
+            str: Chemin vers le fichier de rapport généré
+        """
+        try:
+            # Charger les métriques du jour
+            date_str = execution_date.strftime("%Y-%m-%d")
+            metrics = process_daily_customer_metrics(execution_date)
+            
+            # Générer le rapport HTML
+            report_html = f"""
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Rapport Clients - {date_str}</title>
+                <style>
+                    body {{ font-family: Arial, sans-serif; margin: 20px; }}
+                    h1 {{ color: #333; }}
+                    .metrics {{ background-color: #f5f5f5; padding: 15px; border-radius: 5px; }}
+                    .metric-item {{ margin: 10px 0; }}
+                    .value {{ font-weight: bold; color: #0066cc; }}
+                </style>
+            </head>
+            <body>
+                <h1>Rapport Quotidien des Clients</h1>
+                <p>Date: {date_str}</p>
+                
+                <div class="metrics">
+                    <div class="metric-item">Clients uniques: <span class="value">{metrics.get('clients_uniques', 0)}</span></div>
+                    <div class="metric-item">Total commandes: <span class="value">{metrics.get('total_commandes', 0)}</span></div>
+                    <div class="metric-item">Quantité totale: <span class="value">{metrics.get('quantite_totale', 0)}</span></div>
+                    <div class="metric-item">Chiffre d'affaires: <span class="value">{metrics.get('chiffre_affaires', 0):.2f} €</span></div>
+                    <div class="metric-item">Panier moyen: <span class="value">{metrics.get('panier_moyen', 0):.2f} €</span></div>
+                    <div class="metric-item">Nouveaux clients: <span class="value">{metrics.get('nouveaux_clients', 0)}</span></div>
+                    <div class="metric-item">Clients fidèles: <span class="value">{metrics.get('clients_fideles', 0)}</span></div>
+                    <div class="metric-item">Taux de rétention: <span class="value">{metrics.get('taux_retention_jour', 0) * 100:.2f}%</span></div>
+                </div>
+            </body>
+            </html>
+            """
         
         # Sauvegarder le rapport
         reports_dir = "reports/customer_daily"
