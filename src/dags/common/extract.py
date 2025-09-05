@@ -95,7 +95,7 @@ def extract_products(date: datetime, service = connect_to_drive()):
     if final_data.shape[0]>0:
         final_data.to_csv(local_path, index=False)
 
-def extract_orders(date: datetime, db_path: str = "../../../ecommerce_orders_may2024.db", table_name: str="ecommerce_orders"):
+def extract_orders(date: datetime, db_path: str = "ecommerce_orders_may2024.db", table_name: str="ecommerce_orders"):
     conn = sqlite3.connect(db_path)
     try:
         date_str = date.strftime("%Y-%m-%d")
@@ -113,5 +113,5 @@ def extract_orders(date: datetime, db_path: str = "../../../ecommerce_orders_may
 if __name__=="__main__":
     
     extract_orders(datetime.strptime("2024-05-10", "%Y-%m-%d"))
-    extract_products(datetime.strptime("2024-05-10", "%Y-%m-%d"))
-    extract_clients(datetime.strptime("2024-05-10", "%Y-%m-%d"))
+    #extract_products(datetime.strptime("2024-05-10", "%Y-%m-%d"))
+    #extract_clients(datetime.strptime("2024-05-10", "%Y-%m-%d"))

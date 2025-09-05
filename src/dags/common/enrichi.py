@@ -72,3 +72,4 @@ if __name__ == "__main__":
     from datetime import datetime
     date_to_process = datetime.strptime("2024-05-10", "%Y-%m-%d")
     enrich_data(date_to_process)
+
